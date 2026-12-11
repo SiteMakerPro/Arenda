@@ -11,10 +11,12 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="bike-create">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+	<h1><?= Html::encode($this->title) ?></h1>
 
-    <?= $this->render('_form', [
-        'model' => $model,
-    ]) ?>
+	<?= $this->render('_form', [
+		'model' => $model,
+		'types' => $types,
+		'statuses' => $statuses
+	]) ?>
 
 </div>
