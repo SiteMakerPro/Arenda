@@ -103,4 +103,12 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
 	{
 		return $password === $this->password_hash;
 	}
+	public function isAdmin()
+	{
+		return $this->role_id == 1; // id роли администратора
+	}
+	public static function findByEmail($email)
+	{
+		return static::findOne(['email' => $email]);
+	}
 }
