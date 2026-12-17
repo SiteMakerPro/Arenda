@@ -33,12 +33,12 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
 	public function rules()
 	{
 		return [
-			[['email', 'password_hash', 'phone', 'role_id'], 'required'],
+			[['email', 'password_hash'], 'required'],
+			['email', 'email'],
+			['email', 'unique'],
+			['phone', 'string', 'max' => 20],
+			['password_hash', 'string', 'min' => 6],
 			[['role_id'], 'integer'],
-			[['email', 'password_hash'], 'string', 'max' => 255],
-			[['phone'], 'string', 'max' => 20],
-			[['email'], 'unique'],
-			[['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::className(), 'targetAttribute' => ['role_id' => 'id']],
 		];
 	}
 
@@ -102,6 +102,14 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
 	}
 	public function validatePassword($password)
 	{
-		return Yii::$app->security->validatePassword($password, $this->password_hash);
+		return $password === $this->password_hash;
+	}
+	public function isAdmin()
+	{
+		return $this->role_id == 1; // id роли администратора
+	}
+	public static function findByEmail($email)
+	{
+		return static::findOne(['email' => $email]);
 	}
 }

@@ -3,6 +3,7 @@
 namespace app\controllers;
 
 use app\models\BikeType;
+use app\models\Role;
 use app\models\User;
 use app\models\UserSearch;
 use yii\web\Controller;
@@ -77,7 +78,7 @@ class UserController extends Controller
 		} else {
 			$model->loadDefaultValues();
 		}
-		$roles = ArrayHelper::map(BikeType::find()->all(), 'id', 'name');
+		$roles = ArrayHelper::map(Role::find()->all(), 'id', 'name');
 
 		return $this->render('create', [
 			'model' => $model,
