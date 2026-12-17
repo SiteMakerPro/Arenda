@@ -1,68 +1,52 @@
 <?php
-
-/* @var $this yii\web\View */
-/* @var $form yii\bootstrap4\ActiveForm */
-/* @var $model app\models\ContactForm */
-
-use yii\bootstrap4\ActiveForm;
 use yii\bootstrap4\Html;
-use yii\captcha\Captcha;
-
-$this->title = 'Contact';
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'EcoRide - Контакты';
 ?>
-<div class="site-contact">
-    <h1><?= Html::encode($this->title) ?></h1>
-
-    <?php if (Yii::$app->session->hasFlash('contactFormSubmitted')): ?>
-
-        <div class="alert alert-success">
-            Thank you for contacting us. We will respond to you as soon as possible.
-        </div>
-
-        <p>
-            Note that if you turn on the Yii debugger, you should be able
-            to view the mail message on the mail panel of the debugger.
-            <?php if (Yii::$app->mailer->useFileTransport): ?>
-                Because the application is in development mode, the email is not sent but saved as
-                a file under <code><?= Yii::getAlias(Yii::$app->mailer->fileTransportPath) ?></code>.
-                Please configure the <code>useFileTransport</code> property of the <code>mail</code>
-                application component to be false to enable email sending.
-            <?php endif; ?>
-        </p>
-
-    <?php else: ?>
-
-        <p>
-            If you have business inquiries or other questions, please fill out the following form to contact us.
-            Thank you.
-        </p>
-
-        <div class="row">
-            <div class="col-lg-5">
-
-                <?php $form = ActiveForm::begin(['id' => 'contact-form']); ?>
-
-                    <?= $form->field($model, 'name')->textInput(['autofocus' => true]) ?>
-
-                    <?= $form->field($model, 'email') ?>
-
-                    <?= $form->field($model, 'subject') ?>
-
-                    <?= $form->field($model, 'body')->textarea(['rows' => 6]) ?>
-
-                    <?= $form->field($model, 'verifyCode')->widget(Captcha::className(), [
-                        'template' => '<div class="row"><div class="col-lg-3">{image}</div><div class="col-lg-6">{input}</div></div>',
-                    ]) ?>
-
-                    <div class="form-group">
-                        <?= Html::submitButton('Submit', ['class' => 'btn btn-primary', 'name' => 'contact-button']) ?>
+<section class="py-5" style="padding-top: 150px !important; min-height: 100vh;">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-5">
+                <h1 class="mb-4" style="font-size: 4rem;">На связи</h1>
+                <p class="text-muted mb-5" style="font-size: 1.1rem;">Есть вопросы? Напишите нам, и мы поможем подобрать идеальный маршрут или ответим на любые вопросы по аренде.</p>
+                
+                <div class="d-flex align-items-center mb-4">
+                    <div class="icon-wrap mr-3" style="width: 50px; height: 50px; margin-bottom: 0; border-radius: 12px; background: var(--sky); display: flex; justify-content: center; align-items: center;"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <h5 class="mb-0">Адрес</h5>
+                        <p class="text-muted mb-0">г. Москва, Парк Горького</p>
                     </div>
-
-                <?php ActiveForm::end(); ?>
-
+                </div>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="icon-wrap mr-3" style="width: 50px; height: 50px; margin-bottom: 0; border-radius: 12px; background: var(--sky); display: flex; justify-content: center; align-items: center;"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <h5 class="mb-0">Телефон</h5>
+                        <p class="text-muted mb-0">+7 (999) 123-45-67</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="icon-wrap mr-3" style="width: 50px; height: 50px; margin-bottom: 0; border-radius: 12px; background: var(--sky); display: flex; justify-content: center; align-items: center;"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <h5 class="mb-0">Email</h5>
+                        <p class="text-muted mb-0">hello@ecoride.ru</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 offset-lg-1">
+                <div class="bento-card">
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" rows="4" placeholder="Сообщение" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-premium w-100 mt-3">Отправить сообщение</button>
+                    </form>
+                </div>
             </div>
         </div>
-
-    <?php endif; ?>
-</div>
+    </div>
+</section>
