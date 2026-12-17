@@ -27,6 +27,21 @@ $items = [
 		'options' => ['class' => 'nav-item ml-lg-4'],
 	],
 ];
+// Ссылка на админ-панель — только для администратора
+if (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin()) {
+	$items[] = ['label' => 'Админ-панель', 'url' => ['/admin/index']];
+}
+
+if (Yii::$app->user->isGuest) {
+	$items[] = ['label' => 'Регистрация', 'url' => ['/user/create']];
+	$items[] = ['label' => 'Вход', 'url' => ['/site/login']];
+} else {
+	$items[] = [
+		'label' => 'Выход (' . Html::encode(Yii::$app->user->identity->email) . ')',
+		'url' => ['/site/logout'],
+		'linkOptions' => ['data-method' => 'post'],
+	];
+}
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -62,6 +77,13 @@ $items = [
 	</header>
 
 	<main id="main" class="flex-grow-1" role="main">
+		<?php foreach (Yii::$app->session->getAllFlashes() as $type => $messages): ?>
+			<?php foreach ($messages as $message): ?>
+				<div class="alert alert-<?= $type === 'error' ? 'danger' : 'success' ?>">
+					<?= Html::encode($message) ?>
+				</div>
+			<?php endforeach; ?>
+		<?php endforeach; ?>
 		<?= $content ?>
 	</main>
 
