@@ -78,11 +78,11 @@ class UserController extends Controller
 			$model->loadDefaultValues();
 		}
 
-		$roles = ArrayHelper::map(Role::find()->all(), 'id', 'type');
+		$roles = ArrayHelper::map(Role::find()->all(), 'id', 'name');
 
 		return $this->render('create', [
 			'model' => $model,
-			'types' => $roles
+			'roles' => $roles
 		]);
 	}
 
@@ -101,11 +101,11 @@ class UserController extends Controller
 			return $this->redirect(['view', 'id' => $model->id]);
 		}
 
-		$roles = ArrayHelper::map(Role::find()->all(), 'id', 'type');
+		$roles = ArrayHelper::map(Role::find()->all(), 'id', 'name');
 
 		return $this->render('create', [
 			'model' => $model,
-			'types' => $roles
+			'roles' => $roles
 		]);
 	}
 

@@ -19,13 +19,7 @@ $items = [
 	['label' => 'Каталог', 'url' => ['/site/index']],
 	['label' => 'Маршруты', 'url' => ['/site/routes']],
 	['label' => 'Как арендовать', 'url' => ['/site/how-to']],
-	['label' => 'Контакты', 'url' => ['/site/contact']],
-	[
-		'label' => 'Забронировать',
-		'url' => ['#'],
-		'linkOptions' => ['class' => 'btn btn-premium btn-amber px-4 py-2'],
-		'options' => ['class' => 'nav-item ml-lg-4'],
-	],
+	['label' => 'Контакты', 'url' => ['/site/contact']]
 ];
 // Ссылка на админ-панель — только для администратора
 if (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin()) {

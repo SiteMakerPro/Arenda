@@ -221,10 +221,11 @@ main {
 	background: #fff;
 	border: 1px solid rgba(26, 59, 43, 0.1);
 	border-radius: 16px;
-	padding: 18px 25px;
+	padding: 9px 12px;
 	font-size: 1rem;
 	font-family: var(--font-body);
 	transition: all 0.3s;
+	height: auto;
 }
 .form-control:focus {
 	border-color: var(--amber);
