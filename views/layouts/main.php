@@ -19,7 +19,13 @@ $items = [
 	['label' => 'Каталог', 'url' => ['/site/index']],
 	['label' => 'Маршруты', 'url' => ['/site/routes']],
 	['label' => 'Как арендовать', 'url' => ['/site/how-to']],
-	['label' => 'Контакты', 'url' => ['/site/contact']]
+	['label' => 'Контакты', 'url' => ['/site/contact']],
+	[
+		'label' => 'Забронировать',
+		'url' => ['/rental/create'],
+		'linkOptions' => ['class' => 'btn btn-premium btn-amber px-4 py-2'],
+		'options' => ['class' => 'nav-item ml-lg-4'],
+	],
 ];
 // Ссылка на админ-панель — только для администратора
 if (!Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin()) {
@@ -56,9 +62,8 @@ if (Yii::$app->user->isGuest) {
 			'brandLabel' => '<i class="fa-solid fa-bicycle logo-dot"></i> EcoRide',
 			'brandUrl' => Yii::$app->homeUrl,
 			'options' => [
-				'class' => 'navbar navbar-expand-lg py-3',
+				'class' => 'navbar navbar-expand-lg py-3 navbar-light',
 			],
-			'containerOptions' => ['class' => 'container'],
 		]);
 
 		echo Nav::widget([
@@ -82,7 +87,7 @@ if (Yii::$app->user->isGuest) {
 	</main>
 
 	<footer class="footer">
-		<div class="container text-center">
+		<div class="container-fluid text-center">
 			<p class="mb-0">&copy; <?= date('Y') ?> EcoRide. Премиальная аренда электровелосипедов. Сделано с заботой о планете.</p>
 		</div>
 	</footer>

@@ -52,6 +52,14 @@ main {
 	border-bottom: 1px solid rgba(26, 59, 43, 0.05);
 	transition: all 0.3s ease;
 }
+nav > .container {
+	width: 100%;
+	padding-right: 120px;
+	padding-left: 120px;
+	margin-right: auto;
+	margin-left: auto;
+}
+
 .navbar-brand {
 	font-family: var(--font-head);
 	font-size: 1.8rem;
@@ -239,4 +247,25 @@ main {
 	color: rgba(255, 255, 255, 0.6);
 	padding: 80px 0 40px;
 	margin-top: 100px;
+}
+
+@media (min-width: 1200px) {
+	nav > .container {
+		max-width: 100%;
+	}
+}
+@media (min-width: 992px) {
+	nav > .container {
+		max-width: 100%;
+	}
+}
+@media (min-width: 768px) {
+	nav > .container {
+		max-width: 100%;
+	}
+}
+@media (min-width: 576px) {
+	nav > .container {
+		max-width: 100%;
+	}
 }

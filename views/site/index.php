@@ -6,7 +6,7 @@ $this->title = 'EcoRide - Премиальная аренда электрове
 ?>
 
 <section class="hero">
-	<div class="container">
+	<div class="container-fluid">
 		<div class="row align-items-center">
 			<div class="col-lg-6 mb-5 mb-lg-0">
 				<h1 class="hero-title">Почувствуй<br>свободу.</h1>
