@@ -23,7 +23,7 @@ $items = [
 	[
 		'label' => 'Забронировать',
 		'url' => ['/rental/create'],
-		'linkOptions' => ['class' => 'btn btn-premium btn-amber px-4 py-2'],
+		'linkOptions' => ['class' => 'btn btn-premium btn-amber px-4 py-2 pulse-button'],
 		'options' => ['class' => 'nav-item ml-lg-4'],
 	],
 ];
